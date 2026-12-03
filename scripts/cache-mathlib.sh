@@ -10,13 +10,14 @@ cd "${repo_root}"
 source "${script_dir}/lean-toolchain-env.sh"
 logos_configure_lean_toolchain
 
-# Direct Mathlib imports in Cpc/SmtReal.lean, CpcMini/SmtReal.lean, and
-# Cpc/Proofs/RealBridge.lean. Fetching also includes their transitive imports.
+# Direct Mathlib imports in Cpc/SmtReal.lean, CpcMini/SmtReal.lean,
+# Cpc/Proofs/RealBridge.lean, and Cpc/SmtModel.lean and CpcMini/SmtModel.lean. Fetching also includes their transitive imports.
 # Keep this list in sync when adding Mathlib imports; CI's dependency-cache key
 # includes this script so those changes fetch and save a fresh cache.
 lake -d verification exe cache get \
   Mathlib.Algebra.Order.Archimedean.Real.Basic \
   Mathlib.Data.Rat.Floor \
+  Mathlib.Data.Set.Finite.Basic \
   Mathlib.Tactic.Ring \
   Mathlib.Tactic.Linarith \
   Mathlib.Tactic.FieldSimp \
