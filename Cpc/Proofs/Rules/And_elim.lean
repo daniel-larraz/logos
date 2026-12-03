@@ -20,3 +20,4 @@ public theorem cmd_step_and_elim_properties
     (__eo_cmd_step_proven s CRule.and_elim args premises) :=
 by
   exact BooleanElimSupport.cmd_step_and_elim_properties M hM s args premises
+-- CI test only: a proof-only change to one rule.
