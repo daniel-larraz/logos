@@ -999,3 +999,6 @@ by
         __eo_requires, native_ite, native_teq, native_not, ih,
         premiseAndFormulaList_is_and_list, SmtEval.native_not]
 
+
+/-- Test (fork only): makes every rule out of date over a restored build. -/
+public def ciArchiveTestInvalidate : Nat := 0
